@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudarshan | Portfolio</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- background video - muted is required for autoplay to work in browsers -->
+  <video id="bgVideo" src="video.mp4" autoplay muted loop playsinline></video>
+
+  <!-- dark overlay so the text doesnt disappear into the video -->
+  <div id="bgOverlay"></div>
+
+
+  <!-- navbar - logo on left, links on right -->
+  <nav id="navbar">
+
+    <div class="logo">Sudarshan Murade</div>
+
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+
+  <!-- hero section - takes full screen height, video shows through because bg is transparent -->
+  <section id="hero">
+
+    <div class="hero-content">
+
+      <p class="badge">✦ First Year IT Student</p>
+
+      <h1>
+        Code.<br />
+        <em>Create.</em><br />
+        Deploy.
+      </h1>
+
+      <p class="hero-sub">Building meaningful things with code and creativity.</p>
+      <p class="hero-name">Hi, I'm <span>Sudarshan Murade</span></p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn-main">View My Work</a>
+        <a href="#contact"  class="btn-ghost">Get in Touch</a>
+      </div>
+
+      <!-- social icons -->
+      <div class="social-icons">
+
+        <a href="https://instagram.com/yourusername"
+           target="_blank"
+           class="social-link insta"
+           title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+
+        <a href="https://www.linkedin.com/in/sudarshan-murade-a36538387 "
+           target="_blank"
+           class="social-link linked"
+           title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="3"/>
+            <line x1="8"  y1="11" x2="8"  y2="16"/>
+            <line x1="8"  y1="8"  x2="8"  y2="8.5"/>
+            <line x1="12" y1="16" x2="12" y2="13"/>
+            <path d="M12 11a3 3 0 0 1 6 0v5"/>
+            <line x1="18" y1="11" x2="18" y2="16"/>
+          </svg>
+        </a>
+
+        <a href="https://github.com/sudarshanmurade"
+           target="_blank"
+           class="social-link github"
+           title="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0
+                     0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0
+                     0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16
+                     2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09
+                     1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5
+                     3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9
+                     18.13V22"/>
+          </svg>
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- projects section - 2x2 grid
+       class="reveal" is for the scroll animation, js handles it
+       openModal(0) passes the index to script.js which fills the popup -->
+  <section id="projects">
+
+    <p class="label">What I Made</p>
+    <h2>My Projects</h2>
+
+    <div class="projects-grid">
+
+      <!-- card 1 -->
+      <div class="card reveal">
+        <div class="card-top">
+          <span class="card-num">01</span>
+          <span class="card-icon">🔢</span>
+        </div>
+        <h3>Age Calculator</h3>
+        <p>Enter your date of birth to instantly calculate your current age in years, months, and days with a simple and user-friendly interface.</p>
+        <div class="tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JS</span>
+        </div>
+        <button class="view-btn" onclick="openModal(0)">View Project →</button>
+      </div>
+
+      <!-- card 2 -->
+      <div class="card reveal">
+        <div class="card-top">
+          <span class="card-num">02</span>
+          <span class="card-icon">📋</span>
+        </div>
+        <h3>To-Do List</h3>
+        <p>Add, complete and delete tasks. Saves in localStorage so nothing is lost on refresh.</p>
+        <div class="tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JS</span>
+        </div>
+        <button class="view-btn" onclick="openModal(1)">View Project →</button>
+      </div>
+
+      <!-- card 3 -->
+      <div class="card reveal">
+        <div class="card-top">
+          <span class="card-num">03</span>
+          <span class="card-icon">📝</span>
+        </div>
+        <h3>Coming Soon...</h3>
+        <p>A REST-style API built using Node.js that allows users to manage notes with create, read, and delete operations.</p>
+        <div class="tags">
+           <span>Node.js</span>
+           <span>REST API</span>
+           <span>Backend</span>
+        </div>
+        <button class="view-btn" onclick="openModal(2)">View Project →</button>
+      </div>
+
+      <!-- card 4 -->
+      <div class="card reveal">
+        <div class="card-top">
+          <span class="card-num">04</span>
+          <span class="card-icon">🔗</span>
+        </div>
+        <h3>Coming Soon...</h3>
+        <p>A simple backend application to generate short links and redirect users to original URLs. Coming soon.</p>
+        <div class="tags">
+          <span>Node.js</span>
+          <span>Backend</span>
+          <span>API</span>
+        </div>
+        <button class="view-btn" onclick="openModal(3)">View Project →</button>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- skills section -->
+  <section id="skills">
+
+    <p class="label">What I Know</p>
+    <h2>Skills</h2>
+
+    <div class="skills-grid">
+      <div class="skill-box reveal">🌐 <span>HTML</span></div>
+      <div class="skill-box reveal">🎨 <span>CSS</span></div>
+      <div class="skill-box reveal">⚡ <span>JavaScript</span></div>
+      <div class="skill-box reveal">🐍 <span>Python</span></div>
+      <div class="skill-box reveal">🖥️ <span>C</span></div>
+      <div class="skill-box reveal">🗄️ <span>Excel</span></div>
+      <div class="skill-box reveal">🔧 <span>GitHub</span></div>
+      <div class="skill-box reveal">🎛️ <span>Problem Solving</span></div>
+    </div>
+
+  </section>
+
+
+  <!-- contact section
+       action points to formspree which sends submissions to my email
+       name attributes on inputs are required for formspree to label them properly -->
+  <section id="contact">
+
+    <p class="label">Say Hello</p>
+    <h2>Connect With Me</h2>
+    <p class="contact-sub">Have a project idea or just want to say hi? Drop me a message!</p>
+
+    <form id="contactForm"
+          action="https://formspree.io/f/mnjlrowz"
+          method="POST">
+
+      <div class="form-row">
+
+        <div class="form-field">
+          <label for="uname">Your Name</label>
+          <input type="text"
+                 id="uname"
+                 name="name"
+                 placeholder="e.g. Rahul Sharma"
+                 required />
+        </div>
+
+        <div class="form-field">
+          <label for="uemail">Email Address</label>
+          <input type="email"
+                 id="uemail"
+                 name="email"
+                 placeholder="you@gmail.com"
+                 required />
+        </div>
+
+      </div>
+
+      <div class="form-field">
+        <label for="umsg">Message</label>
+        <textarea id="umsg"
+                  name="message"
+                  rows="5"
+                  placeholder="Hey Sudarshan, I wanted to..."
+                  required></textarea>
+      </div>
+
+      <button type="submit" class="btn-main">Send Message</button>
+
+      <!-- hidden by default, script.js shows this after successful submit -->
+      <p id="successMsg">✅ Message sent! I will reply soon.</p>
+
+    </form>
+
+  </section>
+
+
+  <!-- footer -->
+  <footer>
+
+    <div class="footer-socials">
+
+      <a href="https://instagram.com/yourusername"
+         target="_blank"
+         class="footer-icon insta"
+         title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+
+      <a href="https://linkedin.com/in/yourusername"
+         target="_blank"
+         class="footer-icon linked"
+         title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="3"/>
+          <line x1="8"  y1="11" x2="8"  y2="16"/>
+          <line x1="8"  y1="8"  x2="8"  y2="8.5"/>
+          <line x1="12" y1="16" x2="12" y2="13"/>
+          <path d="M12 11a3 3 0 0 1 6 0v5"/>
+          <line x1="18" y1="11" x2="18" y2="16"/>
+        </svg>
+      </a>
+
+      <a href="https://github.com/sudarshanmurade"
+         target="_blank"
+         class="footer-icon github"
+         title="GitHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0
+                   0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0
+                   0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16
+                   2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09
+                   1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5
+                   3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9
+                   18.13V22"/>
+        </svg>
+      </a>
+
+    </div>
+
+    <p>Made by <span>Sudarshan Murade</span> &nbsp;·&nbsp; FY IT &nbsp;·&nbsp; 2026</p>
+
+  </footer>
+
+
+  <!-- modal popup - hidden until js adds class "open"
+       all the content inside gets filled dynamically by script.js -->
+  <div id="modalOverlay">
+    <div id="modalBox">
+
+      <button id="closeBtn" onclick="closeModal()">✕</button>
+
+      <!-- these are empty on load - script.js fills them when a card is clicked -->
+      <div id="mIcon"></div>
+      <p   id="mNum"></p>
+      <h3  id="mTitle"></h3>
+      <p   id="mDesc"></p>
+      <div id="mTags"></div>
+
+      <div class="modal-btns">
+        <a href="#" class="btn-main">Live Demo</a>
+        <a href="#" class="btn-ghost">GitHub</a>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- script tag goes at the bottom so the html is fully loaded before js runs
+       if you put it in the head, getElementById wont find anything -->
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,725 @@
+/* storing colours as variables so i don't have to type the hex codes every time
+   if i want to change the accent colour i just update it here and it changes everywhere */
+:root {
+
+  --amber  : #f0a500;
+  --amber2 : #ffb61a;
+  --green  : #4ade80;
+
+  --white  : #f4f5fa;
+  --text   : #dde1ec;
+  --muted  : #8b90a8;
+  --dim    : #555a72;
+
+  --border : rgba(255, 255, 255, 0.10);
+  --bh     : rgba(255, 255, 255, 0.16);
+
+  --glass  : rgba(13,  14,  22,  0.72);
+  --glass2 : rgba(18,  20,  32,  0.80);
+
+}
+
+
+/* remove default browser margin and padding - browsers add their own spacing which messes things up */
+* {
+  margin     : 0;
+  padding    : 0;
+  box-sizing : border-box;
+}
+
+
+/* base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background : transparent;
+  color      : var(--text);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size  : 16px;
+  line-height: 1.7;
+  overflow-x : hidden;
+}
+
+/* custom scrollbar - just for aesthetics */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: #0a0b10; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 10px; }
+
+
+/* background video - fixed so it stays behind everything while scrolling
+   z-index -2 puts it behind the dark overlay which is at -1 */
+#bgVideo {
+  position  : fixed;
+  top       : 0;
+  left      : 0;
+  width     : 100%;
+  height    : 100%;
+  object-fit: cover;
+  z-index   : -2;
+}
+
+/* dark overlay on top of video so the text is actually readable */
+#bgOverlay {
+  position  : fixed;
+  top       : 0;
+  left      : 0;
+  width     : 100%;
+  height    : 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 9, 15, 0.78) 0%,
+    rgba(8, 9, 15, 0.60) 40%,
+    rgba(8, 9, 15, 0.65) 70%,
+    rgba(8, 9, 15, 0.88) 100%
+  );
+  z-index   : -1;
+}
+
+
+/* navbar stays fixed at the top - backdrop-filter gives it that blurred glass look */
+#navbar {
+  position       : fixed;
+  top            : 0;
+  left           : 0;
+  right          : 0;
+  z-index        : 100;
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding        : 1rem 2.5rem;
+  background     : rgba(8, 9, 15, 0.60);
+  backdrop-filter: blur(16px);
+  border-bottom  : 1px solid var(--border);
+}
+
+.logo {
+  font-size  : 1.5rem;
+  font-weight: 800;
+  color      : #c5c5cf;
+}
+
+.nav-links {
+  list-style: none;
+  display   : flex;
+  gap       : 2.2rem;
+}
+
+.nav-links a {
+  color          : var(--muted);
+  text-decoration: none;
+  font-size      : 1rem;
+  letter-spacing : 0.05em;
+  transition     : color 0.2s;
+}
+
+.nav-links a:hover {
+  color          : var(--white);
+  text-decoration: underline;
+}
+
+
+/* hero takes full screen height - transparent so the video shows through */
+#hero {
+  min-height     : 100vh;
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  text-align     : center;
+  padding        : 0 1.5rem;
+}
+
+.hero-content {
+  max-width  : 760px;
+  padding-top: 5rem;
+}
+
+/* little green pill badge at the top */
+.badge {
+  display         : inline-block;
+  font-size       : 0.88rem;
+  font-weight     : 600;
+  letter-spacing  : 0.2em;
+  text-transform  : uppercase;
+  color           : #17e72f;
+  border          : 1px solid rgba(74, 222, 128, 0.35);
+  background      : rgba(74, 222, 128, 0.08);
+  padding         : 0.32rem 1rem;
+  border-radius   : 100px;
+  margin-bottom   : 1.6rem;
+}
+
+/* clamp() keeps font size responsive - won't get too small or too big */
+.hero-content h1 {
+  font-size    : clamp(3.4rem, 10vw, 6.8rem);
+  font-weight  : 800;
+  color        : var(--white);
+  line-height  : 0.93;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  text-shadow  : 0 2px 40px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content h1 em {
+  font-style: italic;
+  color      : var(--amber);
+}
+
+.hero-sub {
+  font-size    : 1.15rem;
+  color        : rgba(221, 225, 236, 0.82);
+  margin-bottom: 0.4rem;
+}
+
+.hero-name {
+  font-size    : 1.35rem;
+  color        : var(--text);
+  margin-bottom: 2rem;
+}
+
+.hero-name span {
+  color      : var(--amber);
+  font-weight: 800;
+}
+
+.hero-btns {
+  display        : flex;
+  gap            : 1.8rem;
+  justify-content: center;
+  flex-wrap      : wrap;
+}
+
+
+/* two button styles - filled and outline */
+
+.btn-main {
+  display        : inline-block;
+  padding        : 0.72rem 1.7rem;
+  background     : var(--amber);
+  color          : #131314;
+  font-size      : 0.95rem;
+  font-weight    : 700;
+  border         : none;
+  border-radius  : 7px;
+  cursor         : pointer;
+  text-decoration: none;
+  letter-spacing : 0.03em;
+  transition     : background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-main:hover {
+  background: var(--amber2);
+  transform : translateY(-2px);
+  box-shadow: 0 6px 22px rgba(240, 165, 0, 0.35);
+}
+
+.btn-ghost {
+  display        : inline-block;
+  padding        : 0.72rem 1.7rem;
+  background     : rgba(255, 255, 255, 0.07);
+  color          : var(--text);
+  font-size      : 0.95rem;
+  font-weight    : 600;
+  border         : 1.5px solid var(--bh);
+  border-radius  : 7px;
+  cursor         : pointer;
+  text-decoration: none;
+  letter-spacing : 0.03em;
+  backdrop-filter: blur(6px);
+  transition     : border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--amber);
+  color       : var(--amber);
+  background  : rgba(240, 165, 0, 0.08);
+}
+
+
+/* shared styles for the three main sections */
+#projects,
+#skills,
+#contact {
+  background     : rgba(20, 20, 28, 0.58);
+  backdrop-filter: blur(2px);
+  border-top     : 1px solid var(--border);
+  max-width      : 100%;
+  padding        : 6rem 10%;
+}
+
+#projects > *,
+#skills   > *,
+#contact  > * {
+  max-width   : 1020px;
+  margin-left : auto;
+  margin-right: auto;
+}
+
+/* small uppercase label that appears above each section heading */
+.label {
+  display       : block;
+  font-size     : 0.7rem;
+  font-weight   : 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color         : var(--amber);
+  margin-bottom : 0.5rem;
+  max-width     : 1020px;
+  margin-left   : auto;
+  margin-right  : auto;
+}
+
+section h2 {
+  font-size    : clamp(1.9rem, 4vw, 2.6rem);
+  font-weight  : 800;
+  color        : var(--white);
+  line-height  : 1.1;
+  margin-bottom: 2.5rem;
+  max-width    : 1020px;
+  margin-left  : auto;
+  margin-right : auto;
+}
+
+
+/* 2 column grid for project cards */
+.projects-grid {
+  display              : grid;
+  grid-template-columns: 1fr 1fr;
+  gap                  : 1.3rem;
+  max-width            : 1020px;
+  margin               : 0 auto;
+}
+
+.card {
+  background     : rgba(22, 20, 27, 0.92);
+  border         : 1px solid var(--border);
+  border-radius  : 14px;
+  padding        : 1.8rem 1.6rem;
+  display        : flex;
+  flex-direction : column;
+  gap            : 0.9rem;
+  backdrop-filter: blur(12px);
+  transition     : border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  border-color: rgba(240, 165, 0, 0.45);
+  transform   : translateY(-5px);
+  box-shadow  : 0 14px 40px rgba(0, 0, 0, 0.4);
+}
+
+.card-top {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+}
+
+/* big faint number in top corner of each card */
+.card-num {
+  font-size  : 2rem;
+  font-weight: 800;
+  color      : rgba(255, 255, 255, 0.1);
+  line-height: 1;
+}
+
+.card-icon { font-size: 1.9rem; }
+
+.card h3 {
+  font-size  : 1.25rem;
+  font-weight: 700;
+  color      : var(--white);
+}
+
+.card p {
+  font-size  : 0.92rem;
+  color      : var(--muted);
+  line-height: 1.65;
+  flex       : 1;
+}
+
+.tags {
+  display  : flex;
+  flex-wrap: wrap;
+  gap      : 0.5rem;
+}
+
+.tags span {
+  padding      : 0.18rem 0.7rem;
+  background   : rgba(255, 255, 255, 0.05);
+  border       : 1px solid var(--border);
+  border-radius: 4px;
+  font-size    : 0.75rem;
+  font-weight  : 500;
+  color        : #60a073;
+  letter-spacing: 0.05em;
+}
+
+/* view project button - letter-spacing animation on hover looks cool */
+.view-btn {
+  align-self    : flex-start;
+  background    : none;
+  border        : none;
+  padding       : 0;
+  color         : var(--amber);
+  font-size     : 0.85rem;
+  font-weight   : 700;
+  cursor        : pointer;
+  letter-spacing: 0.04em;
+  font-family   : inherit;
+  transition    : letter-spacing 0.2s, color 0.2s;
+}
+
+.view-btn:hover {
+  letter-spacing: 0.14em;
+  color         : var(--amber2);
+}
+
+
+/* 4 column grid for skills */
+.skills-grid {
+  display              : grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap                  : 0.9rem;
+  max-width            : 1020px;
+  margin               : 0 auto;
+}
+
+.skill-box {
+  background     : rgba(5, 5, 8, 0.85);
+  border         : 1px solid var(--border);
+  border-radius  : 11px;
+  padding        : 1rem 0.8rem;
+  text-align     : center;
+  font-size      : 1.3rem;
+  display        : flex;
+  flex-direction : column;
+  align-items    : center;
+  gap            : 0.45rem;
+  backdrop-filter: blur(12px);
+  transition     : border-color 0.22s, transform 0.22s;
+}
+
+.skill-box span {
+  font-size  : 0.9rem;
+  font-weight: 500;
+  color      : var(--muted);
+}
+
+.skill-box:hover {
+  border-color: rgba(240, 165, 0, 0.4);
+  transform   : translateY(-3px);
+}
+
+
+/* contact form */
+.contact-sub {
+  font-size   : 1rem;
+  color       : var(--muted);
+  margin-bottom: 2rem;
+  max-width   : 1020px;
+  margin-left : auto;
+  margin-right: auto;
+}
+
+#contactForm {
+  display       : flex;
+  flex-direction: column;
+  gap           : 1.1rem;
+  max-width     : 660px;
+  margin        : 0 auto;
+}
+
+/* name and email sit side by side */
+.form-row {
+  display              : grid;
+  grid-template-columns: 1fr 1fr;
+  gap                  : 1rem;
+}
+
+.form-field {
+  display       : flex;
+  flex-direction: column;
+  gap           : 0.42rem;
+}
+
+.form-field label {
+  font-size     : 0.75rem;
+  font-weight   : 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color         : var(--dim);
+}
+
+.form-field input,
+.form-field textarea {
+  background     : rgba(20, 20, 24, 0.9);
+  border         : 1px solid var(--border);
+  border-radius  : 8px;
+  padding        : 0.78rem 1rem;
+  font-family    : inherit;
+  font-size      : 0.95rem;
+  color          : var(--text);
+  outline        : none;
+  resize         : none;
+  transition     : border-color 0.2s, background 0.2s;
+}
+
+/* amber border when you click on a field */
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--amber);
+  background  : var(--glass2);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--dim);
+}
+
+/* success message - hidden until js shows it after submit */
+#successMsg {
+  display     : none;
+  font-size   : 0.88rem;
+  font-weight : 500;
+  color       : var(--green);
+  background  : rgba(74, 222, 128, 0.08);
+  border      : 1px solid rgba(74, 222, 128, 0.22);
+  border-radius: 7px;
+  padding     : 0.65rem 1.1rem;
+}
+
+
+/* footer */
+footer {
+  text-align   : center;
+  padding      : 2rem 1.5rem;
+  background   : rgba(5, 5, 8, 0.82);
+  border-top   : 1px solid var(--border);
+  font-size    : 0.9rem;
+  color        : var(--dim);
+  letter-spacing: 0.05em;
+}
+
+footer span {
+  color      : var(--muted);
+  font-weight: 500;
+}
+
+
+/* social icon circles in the hero section */
+.social-icons {
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  gap            : 1.4rem;
+  margin-top     : 2.2rem;
+}
+
+.social-link {
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  width          : 52px;
+  height         : 52px;
+  border-radius  : 50%;
+  background     : rgba(255, 255, 255, 0.06);
+  border         : 1.5px solid rgba(255, 255, 255, 0.14);
+  color          : var(--muted);
+  text-decoration: none;
+  transition     : background 0.25s, border-color 0.25s,
+                   color 0.25s, transform 0.2s;
+}
+
+.social-link svg {
+  width : 22px;
+  height: 22px;
+}
+
+.social-link:hover {
+  transform: translateY(-4px);
+}
+
+/* each platform gets its own brand colour on hover */
+.social-link.insta:hover {
+  border-color: #e1306c;
+  background  : rgba(225, 48, 108, 0.1);
+  color       : #e1306c;
+}
+
+.social-link.linked:hover {
+  border-color: #0a66c2;
+  background  : rgba(10, 102, 194, 0.1);
+  color       : #0a66c2;
+}
+
+.social-link.github:hover {
+  border-color: var(--white);
+  background  : rgba(244, 245, 250, 0.08);
+  color       : var(--white);
+}
+
+/* smaller icon circles repeated in the footer */
+.footer-socials {
+  display        : flex;
+  justify-content: center;
+  gap            : 1.1rem;
+  margin-bottom  : 1rem;
+}
+
+.footer-icon {
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  width          : 38px;
+  height         : 38px;
+  border-radius  : 50%;
+  background     : rgba(255, 255, 255, 0.05);
+  border         : 1px solid rgba(255, 255, 255, 0.12);
+  color          : var(--dim);
+  text-decoration: none;
+  transition     : border-color 0.22s, color 0.22s,
+                   background 0.22s, transform 0.2s;
+}
+
+.footer-icon svg {
+  width : 17px;
+  height: 17px;
+}
+
+.footer-icon:hover {
+  transform: translateY(-3px);
+}
+
+.footer-icon.insta:hover  { border-color: #e1306c; color: #e1306c; background: rgba(225,48,108,0.08); }
+.footer-icon.linked:hover { border-color: #0a66c2; color: #0a66c2; background: rgba(10,102,194,0.08); }
+.footer-icon.github:hover { border-color: var(--white); color: var(--white); background: rgba(244,245,250,0.06); }
+
+
+/* modal - hidden by default, js adds class "open" to show it */
+#modalOverlay {
+  position       : fixed;
+  inset          : 0;
+  background     : rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index        : 200;
+  display        : none;
+  align-items    : center;
+  justify-content: center;
+  padding        : 1rem;
+}
+
+#modalOverlay.open {
+  display: flex;
+}
+
+#modalBox {
+  background   : rgba(14, 15, 22, 0.97);
+  border       : 1px solid rgba(240, 165, 0, 0.22);
+  border-radius: 16px;
+  padding      : 2.2rem 2rem;
+  max-width    : 480px;
+  width        : 100%;
+  position     : relative;
+  animation    : popIn 0.22s ease;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+#closeBtn {
+  position  : absolute;
+  top       : 1rem;
+  right     : 1.2rem;
+  background: none;
+  border    : none;
+  color     : var(--dim);
+  font-size : 1.2rem;
+  cursor    : pointer;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+#closeBtn:hover { color: var(--white); }
+
+#mIcon  { font-size: 2.2rem; margin-bottom: 0.5rem; }
+
+#mNum {
+  font-size     : 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color         : var(--amber);
+  margin-bottom : 0.3rem;
+}
+
+#mTitle {
+  font-size    : 1.5rem;
+  font-weight  : 800;
+  color        : var(--white);
+  margin-bottom: 0.7rem;
+  line-height  : 1.2;
+}
+
+#mDesc {
+  font-size    : 0.88rem;
+  color        : var(--muted);
+  line-height  : 1.72;
+  margin-bottom: 1rem;
+}
+
+#mTags {
+  display      : flex;
+  flex-wrap    : wrap;
+  gap          : 0.42rem;
+  margin-bottom: 1.5rem;
+}
+
+#mTags span {
+  padding      : 0.2rem 0.72rem;
+  background   : rgba(255, 255, 255, 0.06);
+  border       : 1px solid var(--border);
+  border-radius: 4px;
+  font-size    : 0.72rem;
+  font-weight  : 500;
+  color        : var(--muted);
+}
+
+.modal-btns {
+  display  : flex;
+  gap      : 0.8rem;
+  flex-wrap: wrap;
+}
+
+
+/* scroll reveal - elements start hidden and faded out
+   js watches when they enter the viewport and adds class "visible" */
+.reveal {
+  opacity   : 0;
+  transform : translateY(26px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity  : 1;
+  transform: translateY(0);
+}
+
+
+/* mobile styles - anything 700px or smaller */
+@media (max-width: 700px) {
+
+  .nav-links { display: none; }
+
+  .projects-grid { grid-template-columns: 1fr; }
+
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+
+  .form-row { grid-template-columns: 1fr; }
+
+  #projects,
+  #skills,
+  #contact { padding: 5rem 5%; }
+
+}
